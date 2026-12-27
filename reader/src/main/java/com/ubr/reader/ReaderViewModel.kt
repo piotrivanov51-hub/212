@@ -132,8 +132,7 @@ class ReaderViewModel @Inject constructor(
             val openStream: suspend () -> java.io.InputStream = {
                 if (entity.archiveEntryPath != null) {
                     val archiveName = uri.lastPathSegment?.substringAfterLast('/') ?: "archive.zip"
-                    archiveReader.openEntryStream(context, uri, archiveName, entity.archiveEntryPath).getOrThrow()
-                } else {
+                    archiveReader.openEntryStream(context, uri, archiveName, entity.archiveEntryPath).getOrThrow() else {
                     context.contentResolver.openInputStream(uri)
                         ?: error("Нет доступа к файлу. Возможно, он был перемещён или удалён.")
                 }
